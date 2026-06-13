@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirmalya Rakshit — Project / Program Manager, PMO &amp; Automation-First Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --slate: #1B2430;
+    --slate-soft: #232E3D;
+    --cream: #F7F4EE;
+    --amber: #E8A33D;
+    --teal: #5B8A8E;
+    --gray-text: #8B97A8;
+    --ink: #2A3340;
+
+    --display: 'Fraunces', serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+
+    --max-w: 1080px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(27, 36, 48, 0.08);
+    z-index: 100;
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 64px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .nav-links a { text-decoration: none; opacity: 0.7; transition: opacity 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--amber); }
+  .nav-links li { display: flex; align-items: center; }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--slate);
+    color: var(--cream);
+    padding: 88px 0 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,163,61,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+    letter-spacing: 0.01em;
+    color: var(--cream);
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.05s;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 18px;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards;
+    animation-delay: 0.1s;
+  }
+  .hero p.lede {
+    margin-top: 28px;
+    font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+    line-height: 1.5;
+    max-width: 680px;
+    color: var(--gray-text);
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.2s;
+  }
+  .hero p.lede strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* status strip - signature element */
+  .status-strip {
+    margin-top: 48px;
+    border: 1px solid rgba(247,244,238,0.14);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--slate-soft);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: 0.5s;
+  }
+  .status-strip-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-bottom: 1px solid rgba(247,244,238,0.08);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gray-text);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+  .dot.live { background: #6FCF97; box-shadow: 0 0 0 0 rgba(111,207,151,0.5); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(111,207,151,0.45); }
+    70% { box-shadow: 0 0 0 8px rgba(111,207,151,0); }
+    100% { box-shadow: 0 0 0 0 rgba(111,207,151,0); }
+  }
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .status-cell {
+    padding: 22px 18px;
+    border-right: 1px solid rgba(247,244,238,0.08);
+  }
+  .status-cell:last-child { border-right: none; }
+  .status-num {
+    font-family: var(--mono);
+    font-size: 1.7rem;
+    font-weight: 500;
+    color: var(--cream);
+  }
+  .status-label {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--gray-text);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  @media (max-width: 760px) {
+    .status-grid { grid-template-columns: repeat(2, 1fr); }
+    .status-cell:nth-child(2) { border-right: none; }
+    .status-cell:nth-child(3), .status-cell:nth-child(4) { border-top: 1px solid rgba(247,244,238,0.08); }
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section { padding: 80px 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .section-tag {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: rgba(27,36,48,0.12);
+  }
+
+  /* ===== EXPERIENCE ===== */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 32px;
+    padding: 32px 0;
+    border-top: 1px solid rgba(27,36,48,0.1);
+  }
+  .exp-item:last-child { border-bottom: 1px solid rgba(27,36,48,0.1); }
+  .exp-meta {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--teal);
+  }
+  .exp-meta .role-dates {
+    display: block;
+    margin-top: 6px;
+    color: var(--gray-text);
+  }
+  .exp-body h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+  .exp-body .company {
+    font-size: 0.92rem;
+    color: var(--teal);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .exp-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-body li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.96rem;
+    color: var(--ink);
+  }
+  .exp-body li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 0.85em;
+  }
+
+  @media (max-width: 700px) {
+    .exp-item { grid-template-columns: 1fr; gap: 10px; }
+  }
+
+  /* ===== AUTOMATION PROJECTS (signature showcase) ===== */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 860px) {
+    .proj-grid { grid-template-columns: 1fr; }
+  }
+  .proj-card {
+    background: var(--slate);
+    color: var(--cream);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .proj-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(27,36,48,0.18);
+  }
+  .proj-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    border: 1px solid rgba(232,163,61,0.35);
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 18px;
+  }
+  .proj-card h3 {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .proj-card p {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+  }
+  .proj-result {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(247,244,238,0.1);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    color: var(--teal);
+  }
+
+  /* ===== SKILLS ===== */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  @media (max-width: 700px) {
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  .skill-group h4 {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    padding: 7px 14px;
+    border: 1px solid rgba(27,36,48,0.15);
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  /* ===== EDUCATION / CERTS ===== */
+  .ed-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 760px) {
+    .ed-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+  .ed-entry {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(27,36,48,0.1);
+  }
+  .ed-entry:last-child { border-bottom: none; }
+  .ed-entry h4 {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .ed-entry .ed-sub {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--teal);
+    margin-top: 4px;
+  }
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cert-list li {
+    font-size: 0.92rem;
+    padding-left: 20px;
+    position: relative;
+  }
+  .cert-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    font-size: 0.6em;
+    top: 0.5em;
+    color: var(--amber);
+  }
+  .cert-list li.expected {
+    color: var(--gray-text);
+    font-style: italic;
+  }
+
+  /* ===== CONTACT / FOOTER ===== */
+  .contact {
+    background: var(--slate);
+    color: var(--cream);
+    padding: 80px 0;
+    text-align: center;
+  }
+  .contact h2 {
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 500;
+    max-width: 600px;
+    margin: 0 auto 24px;
+  }
+  .contact h2 em { color: var(--amber); font-style: italic; font-weight: 400; }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+  }
+  .contact-links a {
+    text-decoration: none;
+    border-bottom: 1px solid rgba(232,163,61,0.4);
+    padding-bottom: 4px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .contact-links a:hover {
+    color: var(--amber);
+    border-color: var(--amber);
+  }
+  footer {
+    text-align: center;
+    padding: 24px 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gray-text);
+    background: var(--slate);
+  }
+
+  /* reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-eyebrow, .hero h1, .hero p.lede, .status-strip { animation: none; opacity: 1; }
+    .dot.live { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* focus visibility */
+  a:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <ul class="nav-links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#automation">Automation</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-name">Nirmalya Rakshit</div>
+    <div class="hero-eyebrow">Project / Program Manager · PMO · Automation-First Delivery</div>
+    <p class="lede">
+      Technical Project / Program Manager with 2+ years coordinating complex software delivery across game development,
+      web, and mobile — and a habit of <strong>automating the PM role</strong> out of its own busywork. Currently running
+      delivery for <strong>50+ live game titles</strong> at Pragmatic Play.
+    </p>
+
+    <div class="status-strip">
+      <div class="status-strip-head">
+        <span class="dot live"></span>
+        Current sprint · Arrise Solutions (Pragmatic Play)
+      </div>
+      <div class="status-grid">
+        <div class="status-cell">
+          <div class="status-num">76</div>
+          <div class="status-label">Team members coordinated</div>
+        </div>
+        <div class="status-cell">
+          <div class="status-num">50+</div>
+          <div class="status-label">Live game titles</div>
+        </div>
+        <div class="status-cell">
+          <div class="status-num">70%</div>
+          <div class="status-label">Reduction in manual effort via automation</div>
+        </div>
+        <div class="status-cell">
+          <div class="status-num">0</div>
+          <div class="status-label">Delivery slippages</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- EXPERIENCE -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">// Experience</span>
+        <span class="section-rule"></span>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          Arrise Solutions India Pvt. Ltd.
+          <span class="role-dates">Project Coordinator<br>Apr 2025 – Present<br>Kolkata, WB</span>
+        </div>
+        <div class="exp-body">
+          <h3>Project Coordinator</h3>
+          <div class="company">Arrise Solutions India Pvt. Ltd. (Pragmatic Play)</div>
+          <ul>
+            <li>Engineered a Python-based resource utilisation tool and sprint-planning scheduler (day-bucket algorithm) — cutting planning prep time by ~70% per sprint cycle.</li>
+            <li>Built a Power Automate + Jira integration that auto-routes game issues to developers in Microsoft Teams with role-tagged notifications — eliminating 100% of manual triage handoffs.</li>
+            <li>Automated Scrum outputs into structured board updates post-standup, replacing 30+ minutes of manual entry per ceremony.</li>
+            <li>Lead end-to-end delivery coordination across game development with zero delivery slippage, proactively identifying and escalating risks before they impact timelines.</li>
+            <li>Own weekly senior management reporting — synthesising sprint progress, risk status, and delivery data into structured executive updates as the primary visibility layer between team and leadership.</li>
+            <li>Resolve cross-functional conflicts between math and prototype teams — mediating dependency clashes and scope disputes to maintain alignment and delivery momentum.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          Capital Numbers
+          <span class="role-dates">Technical Project Manager<br>Jul 2023 – Aug 2023<br>Kolkata, WB</span>
+        </div>
+        <div class="exp-body">
+          <h3>Technical Project Manager</h3>
+          <div class="company">Capital Numbers</div>
+          <ul>
+            <li>Managed delivery of 2 client projects from initial development through to MVP release, coordinating cross-functional teams to meet milestones within a compressed 2-month engagement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          Codebuddy Pvt. Ltd.
+          <span class="role-dates">Project Manager<br>Dec 2022 – Jun 2023<br>Kolkata, WB</span>
+        </div>
+        <div class="exp-body">
+          <h3>Project Manager</h3>
+          <div class="company">Codebuddy Pvt. Ltd.</div>
+          <ul>
+            <li>Managed end-to-end delivery across 12 web, mobile, and full-stack projects, achieving a 92% on-time rate across 5+ concurrent engagements.</li>
+            <li>Authored technical proposals, financial models, and resource schedules that directly contributed to project approvals and scope sign-off across all 12 engagements.</li>
+            <li>Functioned as Product Owner on key engagements — proposed 3–4 major and 10–12 minor feature enhancements per project, driving an average 20% revenue increase per engagement.</li>
+            <li>Retained 3 clients for ongoing work and was nominated for future projects by 4 additional clients as a direct result of consistent delivery quality and proactive scope advisory.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          iapp Technologies LLP
+          <span class="role-dates">Project Coordinator<br>Aug 2022 – Dec 2022<br>SAS Nagar</span>
+        </div>
+        <div class="exp-body">
+          <h3>Project Coordinator</h3>
+          <div class="company">iapp Technologies LLP</div>
+          <ul>
+            <li>Coordinated delivery across small and medium-scale client projects, acting as the cross-functional link between designers, QA, developers, and the business team.</li>
+            <li>Tracked task progress and timelines across concurrent workstreams, supporting stakeholder communication and on-time handoffs between design, development, and QA stages.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AUTOMATION PROJECTS -->
+  <section class="section" id="automation" style="background:#F0EBE1;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">// Automation Built</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="proj-grid">
+
+        <div class="proj-card">
+          <div class="proj-tag">◆ Python</div>
+          <h3>Sprint Scheduler (day-bucket algorithm)</h3>
+          <p>Resource utilisation tool that allocates work across a 76-person team by available day-capacity, replacing manual spreadsheet planning each sprint.</p>
+          <div class="proj-result">→ ~70% less prep time per sprint</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-tag">◆ Power Automate + Jira</div>
+          <h3>Auto-Routing Issue Triage</h3>
+          <p>Integration that routes game issues directly to the right developers in Microsoft Teams with role-tagged notifications, removing the PM as a manual handoff point.</p>
+          <div class="proj-result">→ 100% of manual triage eliminated</div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-tag">◆ Workflow Automation</div>
+          <h3>Standup-to-Board Sync</h3>
+          <p>Converts Scrum standup outputs directly into structured board updates, removing repetitive end-of-ceremony admin.</p>
+          <div class="proj-result">→ 30+ min saved per ceremony</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">// Skills &amp; Tools</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h4>Methodology</h4>
+          <div class="pill-row">
+            <span class="pill">Agile / Scrum</span>
+            <span class="pill">Waterfall</span>
+            <span class="pill">Kanban</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>PM Tools</h4>
+          <div class="pill-row">
+            <span class="pill">Jira</span>
+            <span class="pill">Asana</span>
+            <span class="pill">MS Project</span>
+            <span class="pill">Confluence</span>
+            <span class="pill">Power Automate</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Technical</h4>
+          <div class="pill-row">
+            <span class="pill">Python</span>
+            <span class="pill">SQL</span>
+            <span class="pill">GitHub</span>
+            <span class="pill">Jira Automation</span>
+            <span class="pill">Bash</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Productivity</h4>
+          <div class="pill-row">
+            <span class="pill">Microsoft Office Suite</span>
+            <span class="pill">Google Workspace</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION + CERTS -->
+  <section class="section" id="education" style="background:#F0EBE1;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-tag">// Education &amp; Certifications</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="ed-grid">
+        <div>
+          <div class="ed-entry">
+            <h4>MSc Advanced Computer Science</h4>
+            <div class="ed-sub">University of Liverpool · 2023 – 2025</div>
+          </div>
+          <div class="ed-entry">
+            <h4>Bachelor of Computer Applications</h4>
+            <div class="ed-sub">Doon Business School · 2019 – 2022</div>
+          </div>
+        </div>
+        <div>
+          <ul class="cert-list">
+            <li>AI in Project Management</li>
+            <li>Intelligent Automation for Project Managers</li>
+            <li>AWS Cloud Technical Essentials</li>
+            <li>SQL for Data Science</li>
+            <li>Excel Skills for Business</li>
+            <li>Programming for Everybody (Python)</li>
+            <li>Fundamentals of Digital Marketing</li>
+            <li>Claude Code</li>
+            <li>Claude Cowork</li>
+            <li>LinkedIn Prompt Engineering</li>
+            <li class="expected">PMP — expected Dec 2026</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Open to roles where <em>process</em> is the product.</h2>
+    <div class="contact-links">
+      <a href="mailto:nirmalyarakshit2@gmail.com">nirmalyarakshit2@gmail.com</a>
+      <a href="tel:+919674364498">+91-9674364498</a>
+      <span style="color:var(--gray-text)">Kolkata, India</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Nirmalya Rakshit
+</footer>
+
+</body>
+</html>
